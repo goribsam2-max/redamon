@@ -1,0 +1,16 @@
+"$schema" = "https://open-api.netlify.com/netlify.schema.json"
+
+# The web app is the only part of this monorepo that Netlify can build; the
+# Python services, databases and scanners run in Docker (see redamon.sh).
+[build]
+  base = "webapp"
+  command = "npm run build"
+  # Relative to `base`.
+  publish = ".next"
+
+[build.environment]
+  # Same major version as webapp/Dockerfile.
+  NODE_VERSION = "22"
+  # The type-check inside `next build` needs about 4 GB of heap: it runs out of
+  # memory at 3 GB and only just fits in 4 GB.
+  NODE_OPTIONS = "--max-old-space-size=6144"
